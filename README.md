@@ -109,4 +109,6 @@ Pull requests are welcome. Please open an issue first to discuss major changes.
 
 ## 📄 License
 
-MIT
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
+This project is licensed under the **Apache License, Version 2.0** — you may use, distribute, and modify the code freely, provided you include attribution and the license notice. See the [LICENSE](LICENSE) file for details.
