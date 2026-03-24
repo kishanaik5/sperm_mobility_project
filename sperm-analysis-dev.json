@@ -1,0 +1,114 @@
+{
+    "family": "sperm-analysis-dev",
+    "containerDefinitions": [
+        {
+            "name": "sperm-analysis",
+            "image": "<ECR_REPOSITORY>:<IMAGE_TAG>",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "name": "sperm-analysis-dev-8000-tcp",
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "protocol": "tcp",
+                    "appProtocol": "http"
+                }
+            ],
+            "essential": true,
+            "environment": [],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "secrets": [
+                {
+                    "name": "SERVICE_NAME",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/SERVICE_NAME"
+                },
+                {
+                    "name": "DB_NAME",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_NAME"
+                },
+                {
+                    "name": "DB_PORT",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_PORT"
+                },
+                {
+                    "name": "DB_HOST",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_HOST"
+                },
+                {
+                    "name": "DB_PASSWORD",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_PASSWORD"
+                },
+                {
+                    "name": "DB_USER",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_USER"
+                },
+                {
+                    "name": "DB_DIALECT",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_DIALECT"
+                },
+                {
+                    "name": "DB_DRIVER",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_DRIVER"
+                },
+                {
+                    "name": "DB_SUPPORTS_SCHEMA",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DB_SUPPORTS_SCHEMA"
+                },
+                {
+                    "name": "DEBUG",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/DEBUG"
+                },
+                {
+                    "name": "SEMEN_S3_PRIVATE_BUCKET",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/SEMEN_S3_PRIVATE_BUCKET"
+                },
+                {
+                    "name": "SEMEN_S3_PUBLIC_BUCKET",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/SEMEN_S3_PUBLIC_BUCKET"
+                },
+                {
+                    "name": "SEMEN_REGION",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/SEMEN_REGION"
+                },
+                {
+                    "name": "PUBLIC_ROOT_DIR",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/PUBLIC_ROOT_DIR"
+                },
+                {
+                    "name": "SPERM_MODEL_S3_KEY",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/SPERM_MODEL_S3_KEY"
+                },
+                {
+                    "name": "SPERM_MODEL_PATH",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/SPERM_MODEL_PATH"
+                }
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/sperm-analysis-dev",
+                    "awslogs-create-group": "true",
+                    "awslogs-region": "ap-south-1",
+                    "awslogs-stream-prefix": "ecs"
+                },
+                "secretOptions": []
+            },
+            "systemControls": []
+        }
+    ],
+    "taskRoleArn": "arn:aws:iam::400115659362:role/ecsExecutionRole-sperm-analysis-dev",
+    "executionRoleArn": "arn:aws:iam::400115659362:role/ecsExecutionRole-sperm-analysis-dev",
+    "networkMode": "awsvpc",
+    "volumes": [],
+    "placementConstraints": [],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "<CPU>",
+    "memory": "<MEMORY>",
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "LINUX"
+    }
+}
