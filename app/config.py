@@ -3,7 +3,7 @@ from pathlib import Path
 from functools import lru_cache
 
 from dotenv import load_dotenv
-from pydantic.v1 import BaseSettings
+from pydantic_settings import BaseSettings
 from sqlalchemy.ext.asyncio import create_async_engine
 
 basedir = Path(__file__).parents[1]
@@ -11,41 +11,40 @@ load_dotenv(basedir / ".env")
 
 
 class Settings(BaseSettings):
-    name: str = os.getenv("SERVICE_NAME", "template-backend-service")
-    version: str = "0.1.0"
-    commit: str = os.getenv("COMMIT", "unknown")
-    branch: str = os.getenv("BRANCH", "unknown")
-    build_time: str = os.getenv("BUILD_TIME", "unknown")
-    build_number: str = os.getenv("BUILD_NUMBER", "unknown")
-    build_tags: tuple = tuple(os.getenv("BUILD_TAGS", "").split())
+    # Database
+    db_dialect:  str = os.getenv("DB_DIALECT", "postgresql")
+    db_driver:   str = os.getenv("DB_DRIVER", "asyncpg")
+    db_host:     str = os.getenv("DB_HOST", "localhost")
+    db_port:     str = os.getenv("DB_PORT", "5432")
+    db_user:     str = os.getenv("DB_USER", "postgres")
+    db_password: str = os.getenv("DB_PASSWORD", "")
+    db_name:     str = os.getenv("DB_NAME", "semen_db")
 
-    env: str = os.getenv("ENV", "dev")
-    debug: bool = bool(int(os.getenv("DEBUG", "1")))
-    allowed_origins: tuple[str] = tuple(os.getenv("CORS_ORIGINS", "*").split(","))
+    @property
+    def engine_str(self) -> str:
+        return (
+            f"{self.db_dialect}+{self.db_driver}://"
+            f"{self.db_user}:{self.db_password}@"
+            f"{self.db_host}:{self.db_port}/{self.db_name}"
+        )
 
-    engine_url = f"{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_NAME')}"
-    engine_str: str = f"{os.getenv('DB_DIALECT')}+{os.getenv('DB_DRIVER')}://{engine_url}" \
-        if os.getenv("DB_HOST") else "sqlite+aiosqlite:///:memory:"
-    supports_schema = bool(int(os.getenv("DB_SUPPORTS_SCHEMA", "0")))
-    master_api_key: str = os.getenv("MASTER_API_KEY", "12345678-unsafe-master-key")
+    # Semen-isolated S3 credentials
+    semen_s3_access_key:        str = os.getenv("SEMEN_S3_ACCESS_KEY", "")
+    semen_s3_secret_access_key: str = os.getenv("SEMEN_S3_SECRET_ACCESS_KEY", "")
+    semen_s3_private_bucket:    str = os.getenv("SEMEN_S3_PRIVATE_BUCKET", "")
+    semen_s3_public_bucket:     str = os.getenv("SEMEN_S3_PUBLIC_BUCKET", "")
+    semen_region:               str = os.getenv("SEMEN_REGION", "ap-south-1")
 
-    class subservices:  # noqa
-        pass
+    # Model paths
+    sperm_model_s3_key: str = os.getenv("SPERM_MODEL_S3_KEY", "content/best_v1.pt")
+    sperm_model_path:   str = os.getenv("SPERM_MODEL_PATH", "/app/weights/best_v1.pt")
 
 
 @lru_cache()
-def get_settings():
+def get_settings() -> Settings:
     return Settings()
 
 
 @lru_cache()
-def get_engine(schema: str):
-    settings = get_settings()
-    if settings.supports_schema:
-        engine = create_async_engine(
-            settings.engine_str,
-            execution_options={"schema_translate_map": {None: schema}}
-        )
-    else:
-        engine = create_async_engine(settings.engine_str)
-    return engine
+def get_engine(name: str = "seman"):
+    return create_async_engine(get_settings().engine_str)
