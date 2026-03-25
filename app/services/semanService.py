@@ -11,6 +11,8 @@ from services.sperm.metrics import compute_metrics
 
 logger = logging.getLogger(__name__)
 
+pipeline_lock = asyncio.Lock()
+
 SPERM_MODEL_PATH = os.environ.get("SPERM_MODEL_PATH", "/app/weights/best_v1.pt")
 
 
@@ -111,8 +113,10 @@ class SemanService:
             await self.file_manager.update(report_id, video_url=video_url)
 
             # 5. Run pipeline (blocking work → thread)
-            loop    = asyncio.get_event_loop()
-            metrics = await loop.run_in_executor(None, _run_pipeline, tmp_path)
+            # Use lock to prevent ultralytics YOLO process overlap
+            async with pipeline_lock:
+                loop    = asyncio.get_event_loop()
+                metrics = await loop.run_in_executor(None, _run_pipeline, tmp_path)
 
             # 6. Save result
             await self.file_manager.update(

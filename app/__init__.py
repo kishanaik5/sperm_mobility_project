@@ -14,3 +14,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Semen Analysis Service", version="1.0.0", lifespan=lifespan)
 app.include_router(seman_router, prefix="/api/v1/seman", tags=["Semen Analysis"])
+
+from fastapi.responses import PlainTextResponse
+
+@app.get("/api/v1/health-check", tags=["Health"], response_class=PlainTextResponse)
+async def health_check():
+    """Simple health check endpoint."""
+    return "ok"
