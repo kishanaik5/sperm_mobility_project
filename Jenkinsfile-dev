@@ -4,9 +4,12 @@ pipeline {
     environment {
         AWS_REGION = 'ap-south-1'
         ECR_REPOSITORY = '400115659362.dkr.ecr.ap-south-1.amazonaws.com/sperm-analysis-dev'
+        ECR_REPOSITORY_WORKER = '400115659362.dkr.ecr.ap-south-1.amazonaws.com/sperm-analysis-worker-dev'
         ECS_CLUSTER = 'SiloFortune-dev'
         ECS_TASK_DEFINITION_FAMILY = 'sperm-analysis-dev'
         ECS_SERVICE = 'sperm-analysis-dev'
+        ECS_TASK_DEFINITION_FAMILY_WORKER = 'sperm-analysis-worker-dev'
+        ECS_SERVICE_WORKER = 'sperm-analysis-worker-dev'
         IMAGE_TAG = UUID.randomUUID().toString().replace('-', '')
         CPU = "256"
         MEMORY = "512"
@@ -42,6 +45,7 @@ pipeline {
             steps {
                 script {
                     docker.build("${ECR_REPOSITORY}:${IMAGE_TAG}")
+                    docker.build("${ECR_REPOSITORY_WORKER}:${IMAGE_TAG}")
                 }
             }
         }
@@ -61,6 +65,7 @@ pipeline {
                 script {
                     sh '''
                         docker push ${ECR_REPOSITORY}:${IMAGE_TAG}
+                        docker push ${ECR_REPOSITORY_WORKER}:${IMAGE_TAG}
                     '''
                 }
             }
@@ -75,6 +80,10 @@ pipeline {
                         sed -i "s|<ECR_REPOSITORY>|${ECR_REPOSITORY}|g" ${ECS_TASK_DEFINITION_FAMILY}.json
                         sed -i "s|<CPU>|${CPU}|g" ${ECS_TASK_DEFINITION_FAMILY}.json
                         sed -i "s|<MEMORY>|${MEMORY}|g" ${ECS_TASK_DEFINITION_FAMILY}.json
+                        sed -i "s|<IMAGE_TAG>|${IMAGE_TAG}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
+                        sed -i "s|<ECR_REPOSITORY>|${ECR_REPOSITORY}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
+                        sed -i "s|<CPU>|${CPU}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
+                        sed -i "s|<MEMORY>|${MEMORY}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
                     '''
                 }
             }
@@ -87,6 +96,12 @@ pipeline {
                         aws ecs register-task-definition --cli-input-json "$(cat ${ECS_TASK_DEFINITION_FAMILY}.json)" --query "taskDefinition.taskDefinitionArn" --output text
                     ''', returnStdout: true).trim()
                     env.NEW_TASK_DEFINITION_ARN = output
+
+                    def worker_output = sh(script: '''
+                        aws ecs register-task-definition --cli-input-json "$(cat ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json)" --query "taskDefinition.taskDefinitionArn" --output text
+                    ''', returnStdout: true).trim()
+                    env.NEW_TASK_DEFINITION_ARN_WORKER = worker_output
+
                 }
             }
         }
@@ -96,6 +111,8 @@ pipeline {
                 script {
                     sh '''
                         aws ecs update-service --cluster ${ECS_CLUSTER} --service ${ECS_SERVICE} --task-definition ${NEW_TASK_DEFINITION_ARN} --force-new-deployment
+                        aws ecs update-service --cluster ${ECS_CLUSTER} --service ${ECS_SERVICE_WORKER} --task-definition ${NEW_TASK_DEFINITION_ARN_WORKER} --force-new-deployment
+
                     '''
                 }
             }
