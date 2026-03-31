@@ -82,6 +82,26 @@
                 {
                     "name": "SPERM_MODEL_PATH",
                     "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/SPERM_MODEL_PATH"
+                },
+                {
+                    "name": "CELERY_BROKER_URL",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/CELERY_BROKER_URL"
+                },
+                {
+                    "name": "CELERY_RESULT_BACKEND",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/CELERY_RESULT_BACKEND"
+                },
+                {
+                    "name": "CELERY_TASK_SOFT_TIME_LIMIT",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/CELERY_TASK_SOFT_TIME_LIMIT"
+                },
+                {
+                    "name": "CELERY_TASK_TIME_LIMIT",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/CELERY_TASK_TIME_LIMIT"
+                },
+                {
+                    "name": "CELERY_BROKER_USE_SSL",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-sperm-analysis-dev/CELERY_BROKER_USE_SSL"
                 }
             ],
             "logConfiguration": {
