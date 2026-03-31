@@ -47,9 +47,9 @@ celery_app.conf.update(
     # Redis stream reliability: keep results briefly then auto-expire
     result_expires=3600,  # 1 hour
 
-    # TLS / SSL requirements for AWS ElastiCache (rediss://)
-    broker_use_ssl={"ssl_cert_reqs": ssl.CERT_NONE},
-    redis_backend_use_ssl={"ssl_cert_reqs": ssl.CERT_NONE},
+    # TLS / SSL requirements conditionally loaded
+    broker_use_ssl={"ssl_cert_reqs": ssl.CERT_NONE} if settings.celery_broker_url.startswith("rediss://") else None,
+    redis_backend_use_ssl={"ssl_cert_reqs": ssl.CERT_NONE} if settings.celery_result_backend.startswith("rediss://") else None,
 
     # Use only the default queue — predictable FIFO via Redis list
     task_default_queue="seman_fifo",
