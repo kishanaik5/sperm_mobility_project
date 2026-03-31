@@ -44,8 +44,12 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
-                    docker.build("${ECR_REPOSITORY}:${IMAGE_TAG}")
-                    docker.build("${ECR_REPOSITORY_WORKER}:${IMAGE_TAG}")
+                    docker.build("${ECR_REPOSITORY}:${IMAGE_TAG}", ".")
+                    
+                    docker.build(
+                        "${ECR_REPOSITORY_WORKER}:${IMAGE_TAG}",
+                        "-f Dockerfile-worker ."
+                    )
                 }
             }
         }
