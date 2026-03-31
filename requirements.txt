@@ -17,6 +17,9 @@ boto3~=1.37.13
 # HTTP client
 httpx~=0.28.1
 
+# Background Worker
+celery[redis]>=5.3.6
+
 # ML Pipeline — Python 3.10 REQUIRED
 ultralytics==8.2.0
 torch==2.1.2

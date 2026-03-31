@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     sperm_model_s3_key: str = os.getenv("SPERM_MODEL_S3_KEY", "content/best_v1.pt")
     sperm_model_path:   str = os.getenv("SPERM_MODEL_PATH", "/app/weights/best_v1.pt")
 
+    # Celery & Redis
+    celery_broker_url:     str = os.getenv("CELERY_BROKER_URL", "redis://localhost:6379/0")
+    celery_result_backend: str = os.getenv("CELERY_RESULT_BACKEND", "redis://localhost:6379/0")
+
 
 @lru_cache()
 def get_settings() -> Settings:
