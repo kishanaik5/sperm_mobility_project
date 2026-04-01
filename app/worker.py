@@ -111,7 +111,7 @@ def process_video_task(self, report_id: str, video_url: str):
         
         with tempfile.NamedTemporaryFile(delete=False, suffix=".mp4") as tmp:
             req = urllib.request.Request(safe_url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=120) as response:
+            with urllib.request.urlopen(req, timeout=300) as response:
                 tmp.write(response.read())
             tmp_path = tmp.name
 

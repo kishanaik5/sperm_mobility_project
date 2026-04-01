@@ -11,8 +11,12 @@ pipeline {
         ECS_TASK_DEFINITION_FAMILY_WORKER = 'sperm-analysis-worker-dev'
         ECS_SERVICE_WORKER = 'sperm-analysis-worker-dev'
         IMAGE_TAG = UUID.randomUUID().toString().replace('-', '')
+        // API: low-resource, just forwards requests
         CPU = "256"
         MEMORY = "512"
+        // Worker: needs 2vCPU + 4GB RAM for PyTorch ML inference
+        CPU_WORKER = "2048"
+        MEMORY_WORKER = "4096"
     }
 
     stages {
@@ -85,9 +89,9 @@ pipeline {
                         sed -i "s|<CPU>|${CPU}|g" ${ECS_TASK_DEFINITION_FAMILY}.json
                         sed -i "s|<MEMORY>|${MEMORY}|g" ${ECS_TASK_DEFINITION_FAMILY}.json
                         sed -i "s|<IMAGE_TAG>|${IMAGE_TAG}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
-                        sed -i "s|<ECR_REPOSITORY>|${ECR_REPOSITORY}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
-                        sed -i "s|<CPU>|${CPU}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
-                        sed -i "s|<MEMORY>|${MEMORY}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
+                        sed -i "s|<ECR_REPOSITORY_WORKER>|${ECR_REPOSITORY_WORKER}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
+                        sed -i "s|<CPU>|${CPU_WORKER}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
+                        sed -i "s|<MEMORY>|${MEMORY_WORKER}|g" ${ECS_TASK_DEFINITION_FAMILY_WORKER}.json
                     '''
                 }
             }

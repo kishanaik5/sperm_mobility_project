@@ -5,14 +5,15 @@
             "name": "sperm-analysis",
             "image": "<ECR_REPOSITORY>:<IMAGE_TAG>",
             "cpu": 0,
-            "portMappings": [
-                {
-                    "name": "sperm-analysis-worker-dev-8000-tcp",
-                    "containerPort": 8000,
-                    "hostPort": 8000,
-                    "protocol": "tcp",
-                    "appProtocol": "http"
-                }
+            "command": [
+                "celery",
+                "-A",
+                "worker.celery_app",
+                "worker",
+                "-Q",
+                "seman_fifo",
+                "--concurrency=1",
+                "--loglevel=info"
             ],
             "essential": true,
             "environment": [],

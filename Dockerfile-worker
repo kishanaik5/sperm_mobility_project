@@ -52,6 +52,7 @@ COPY weights weights
 
 ENV PYTHONPATH=/app/app:/app/SharedBackend/src
 
-# We don't need EXPOSE because the worker doesn't open any web ports
+# The ECS task definition overrides this CMD via the 'command' field in sperm-analysis-worker-dev.json
+# But we keep this as a sane default for local testing
 CMD ["celery", "-A", "worker.celery_app", "worker", "-Q", "seman_fifo", "--concurrency=2", "--loglevel=info"]
 

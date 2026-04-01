@@ -1,14 +1,9 @@
 import uuid
 import sqlalchemy as db
-from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.ext.asyncio import AsyncSession, AsyncEngine
 from sqlalchemy.orm import sessionmaker
 
-class BaseSchema(DeclarativeBase):
-    uid        = db.Column(db.String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    created_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
-    updated_at = db.Column(db.DateTime(timezone=True), onupdate=db.func.now())
-    deleted_at = db.Column(db.DateTime(timezone=True), nullable=True)
+from SharedBackend.managers import BaseSchema
 
 
 class SemanReportSchema(BaseSchema):
