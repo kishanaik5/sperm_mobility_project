@@ -40,8 +40,8 @@ class Settings(BaseSettings):
     sperm_model_path:   str = os.getenv("SPERM_MODEL_PATH", "/app/weights/best_v1.pt")
 
     # Celery & Redis
-    celery_broker_url:     str = os.getenv("CELERY_BROKER_URL", os.getenv("REDIS_URL", "redis://localhost:6379/0"))
-    celery_result_backend: str = os.getenv("CELERY_RESULT_BACKEND", os.getenv("REDIS_URL", "redis://localhost:6379/0"))
+    celery_broker_url:     str = os.getenv("CELERY_BROKER_URL", os.getenv("REDIS_URL"))
+    celery_result_backend: str = os.getenv("CELERY_RESULT_BACKEND", os.getenv("REDIS_URL"))
 
 
 @lru_cache()
